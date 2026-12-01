@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_application_1/constant.dart';
+import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 import 'package:flutter_application_1/widgets/post_action_button.dart';
 import 'package:flutter_application_1/widgets/post_image.dart';
@@ -13,6 +13,7 @@ class NewsfeedCard extends StatefulWidget {
   final String date;
   final String? avatarPath; // profile picture (Enhancement 2)
   final String? imagePath; // post image (Enhancement 1)
+  final bool hasPlaceholder; // Lab 2A: show a placeholder instead of an image
   final int numOfLikes;
   final int numOfComments;
   final int numOfShares;
@@ -25,6 +26,7 @@ class NewsfeedCard extends StatefulWidget {
     this.hashtag,
     this.avatarPath,
     this.imagePath,
+    this.hasPlaceholder = false,
     this.numOfLikes = 0,
     this.numOfComments = 0,
     this.numOfShares = 0,
@@ -180,7 +182,13 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
           SizedBox(height: ScreenUtil().setHeight(8)),
 
           // ---------- Enhancement 1: image widget ----------
-          if (widget.imagePath != null) PostImage(imagePath: widget.imagePath!),
+          if (widget.imagePath != null)
+            PostImage(imagePath: widget.imagePath!)
+          else if (widget.hasPlaceholder)
+            SizedBox(
+              height: ScreenUtil().setHeight(250),
+              child: const Placeholder(),
+            ),
 
           // ---------- Likes / comments / shares count ----------
           Padding(

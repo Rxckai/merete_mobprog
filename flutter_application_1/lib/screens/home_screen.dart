@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_application_1/constant.dart';
+import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/screens/newsfeed_screen.dart';
-import 'package:flutter_application_1/screens/notifications_screen.dart';
+import 'package:flutter_application_1/screens/notification_screen.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -14,6 +14,9 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
+
+  // Enhancement 2: the AppBar title changes with the selected tab.
+  final List<String> _titles = const [appName, 'Notifications', 'Profile'];
   final PageController _pageController = PageController();
 
   @override
@@ -29,16 +32,20 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: fbPrimary,
+          color: _selectedIndex == 0 ? fbPrimary : Colors.black,
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen(), NotificationsScreen()],
+        children: const <Widget>[
+          NewsfeedScreen(),
+          NotificationScreen(),
+          Center(child: Text('Profile')),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -55,6 +62,8 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          // Enhancement 3: one more BottomNavigationBarItem.
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,

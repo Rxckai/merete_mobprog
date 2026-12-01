@@ -57,3 +57,51 @@ I created a reusable `PostActionButton` widget (`lib/widgets/post_action_button.
 
 ### What I learned
 Breaking the UI into small widgets makes the code easier to read and reuse. The same `UserAvatar` and `PostActionButton` can now be used in any other screen. I also learned the difference between a `StatelessWidget` and a `StatefulWidget`: the card needed state so the like count could change when the user taps the button.
+
+## Lab Activity 2: discussion
+
+### Laboratory Discussion: How I made the posts and the notifications efficiently
+
+**Posts.** In Lab 1, every post was typed out as its own `NewsfeedCard(...)` inside a `ListView`. For 10 posts that would be a lot of repeated code. Now I keep the post data in one list (`_posts` in `newsfeed_screen.dart`). Each item holds the name, text, date, number of likes, comments and shares, and whether the post has an image or a placeholder. I show the list with `ListView.builder`, which builds one `NewsfeedCard` per item:
+
+```dart
+return ListView.builder(
+  itemCount: _posts.length,
+  itemBuilder: (context, index) {
+    final post = _posts[index];
+    return NewsfeedCard(userName: post['userName'], date: post['date'], ...);
+  },
+);
+```
+
+`ListView.builder` only builds the cards that are on the screen, so it stays fast even with more posts. To add a post, I only add one more item to the list.
+
+**Notifications.** I made one reusable widget, `NotificationWidget` (`lib/widgets/notification.dart`). It shows a person icon, the name in bold, "Posted: ...", an italic description, and a "more" icon, with a divider under it. `NotificationScreen` (`lib/screens/notification_screen.dart`) uses `ListView.builder` with `itemCount: 20`, so the 20 notifications come from one widget instead of 20 copies of the same code.
+
+### How I accomplished the enhancements
+
+- **Enhancement 1 (dynamic post):** Each post in the list gets its own values (likes, comments, shares) and its own date. I added a `hasPlaceholder` option to `NewsfeedCard`. A post with an image shows the image, a post with `hasPlaceholder: true` shows Flutter's `Placeholder()` widget, and the rest show text only:
+  ```dart
+  if (widget.imagePath != null)
+    PostImage(imagePath: widget.imagePath!)
+  else if (widget.hasPlaceholder)
+    SizedBox(height: ScreenUtil().setHeight(250), child: const Placeholder()),
+  ```
+- **Enhancement 2 (dynamic AppBar title):** I made a list of titles, `[appName, 'Notifications', 'Profile']`. The AppBar shows `_titles[_selectedIndex]`, so the title changes when I switch tabs.
+- **Enhancement 3 (more BottomNavigationBarItem):** I added a third item, **Profile**, and a third page in the `PageView`.
+- **Enhancement 4 (app name):** I renamed the app to **kaibook**. The name is stored once as `appName` in `constants.dart` and used for the AppBar and the `MaterialApp` title.
+- **Enhancement 5 (color palette):** I changed the colors in `constants.dart` to a purple palette (`0xFF7B2CBF`, `0xFF5A189A`, `0xFF3C096C`, `0xFFC77DFF`, `0xFFF8F0FF`). I also set the app theme with `ColorScheme.fromSeed(seedColor: fbPrimary)` so the rest of the app follows the same color.
+
+### Challenges and how I addressed them
+
+1. **Wrong file names.** The lab's folder structure uses `notification_screen.dart`, `notification.dart` and `constants.dart`, but my files were named `notifications_screen.dart`, `notification_widget.dart` and `constant.dart`. I renamed them with `git mv` and updated all the imports.
+2. **The notification widget did not compile.** My old `notification_widget.dart` had `const new({super.key});` instead of a real constructor, and it only returned an empty `Container()`. I rewrote it as a `StatelessWidget` with `userName`, `postTitle` and `description` fields.
+3. **Image, placeholder or nothing.** At first I wasn't sure how to support three cases in one card. I used a collection `if` / `else if` inside the `Column`, so nothing is built at all for a text-only post.
+4. **Title did not change when swiping.** The `PageView` can also be swiped, not only tapped. Because `onPageChanged` already updates `_selectedIndex` with `setState`, the AppBar title and the selected nav icon both follow the swipe.
+5. **Extra folder in my repository.** A copy of my `Downloads` folder had been committed by mistake. I removed it so the repository only has `flutter_application_1`, `images` and this `README.md`.
+
+### Screenshots (Before and After Enhancement)
+
+| Before | After (Newsfeed) | After (Notifications) |
+|---|---|---|
+| ![Before](images/lab2_before.png) | ![After newsfeed](images/lab2_after_newsfeed.png) | ![After notifications](images/lab2_after_notifications.png) |
