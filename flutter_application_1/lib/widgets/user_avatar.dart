@@ -25,22 +25,35 @@ class UserAvatar extends StatelessWidget {
     return (parts[0][0] + parts[1][0]).toUpperCase();
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _initialsCircle() {
     return CircleAvatar(
       radius: radius,
       backgroundColor: backgroundColor,
-      backgroundImage: imagePath != null ? AssetImage(imagePath!) : null,
-      child: imagePath == null
-          ? Text(
-              _initials,
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: radius * 0.8,
-              ),
-            )
-          : null,
+      child: Text(
+        _initials,
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: radius * 0.8,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (imagePath == null) return _initialsCircle();
+
+    // Profile picture cropped into a circle.
+    // If the photo file is missing, show the initials instead.
+    return ClipOval(
+      child: Image.asset(
+        imagePath!,
+        width: radius * 2,
+        height: radius * 2,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => _initialsCircle(),
+      ),
     );
   }
 }
