@@ -89,6 +89,8 @@ return ListView.builder(
   ```
 - **Enhancement 2 (dynamic AppBar title):** I made a list of titles, `[appName, 'Notifications', 'Profile']`. The AppBar shows `_titles[_selectedIndex]`, so the title changes when I switch tabs.
 - **Enhancement 3 (more BottomNavigationBarItem):** I added a third item, **Profile**, and a third page in the `PageView`.
+- **Profile tab:** The third tab is my own profile page (`lib/screens/profile_screen.dart`) for **Mhark Denver Merete**. It has a red cover, my profile picture, a bio I can change with **Edit bio** (a dialog that saves with `setState`), a **Follow** button that updates the follower count, and my own posts using the same `NewsfeedCard` widget.
+- **Smoother tab switching:** The bottom bar now shows labels and outlined/filled icons. Tapping a tab next to the current one slides to it with `animateToPage`, and tapping Home → Profile jumps straight there so the Notifications page doesn't flash in between. Each tab is wrapped in a small `_KeepAlive` widget (`AutomaticKeepAliveClientMixin`), so the newsfeed keeps its scroll position when I come back to it.
 - **Enhancement 4 (app name):** I renamed the app to **avengersbook**. The name is stored once as `appName` in `constants.dart` and used for the AppBar and the `MaterialApp` title.
 - **Enhancement 5 (color palette):** I changed the colors in `constants.dart` to an Avengers palette: red `0xFFE62429` and `0xFFB0151A` for the title, icons and likes, black `0xFF0B0B0B` for the background, dark grey `0xFF1C1C1E` for the cards, and `0xFFF5F5F5` for the text. I also switched the app to a dark theme (`Brightness.dark`) and changed the hardcoded black text in the widgets to light colors so it stays readable on the black background.
 
