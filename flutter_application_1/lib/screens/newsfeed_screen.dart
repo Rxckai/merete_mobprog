@@ -97,7 +97,7 @@ class NewsfeedScreen extends StatelessWidget {
       'avatarPath': 'assets/images/av_profx.jpg',
       'postContent': 'Thinking about the future...',
       'date': 'November 5',
-      'hasPlaceholder': true,
+      'imagePath': 'assets/images/post_profx.jpg',
       'likes': 47000,
       'comments': 260,
       'shares': 51,
