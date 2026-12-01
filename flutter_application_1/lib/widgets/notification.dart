@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
+import 'package:flutter_application_1/widgets/user_avatar.dart';
 
 /// One row in the Notifications list:
 /// person icon, name, "Posted: ...", description, and a "more" icon.
@@ -9,12 +10,14 @@ class NotificationWidget extends StatelessWidget {
   final String userName;
   final String postTitle;
   final String description;
+  final String? avatarPath; // profile picture
 
   const NotificationWidget({
     super.key,
     required this.userName,
     required this.postTitle,
     required this.description,
+    this.avatarPath,
   });
 
   @override
@@ -26,10 +29,11 @@ class NotificationWidget extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.person,
-                size: ScreenUtil().setSp(35),
-                color: fbDarkPrimary,
+              UserAvatar(
+                name: userName,
+                imagePath: avatarPath,
+                radius: ScreenUtil().setSp(20),
+                backgroundColor: fbDarkPrimary,
               ),
               SizedBox(width: ScreenUtil().setWidth(10)),
               Expanded(

@@ -25,6 +25,7 @@ class NewsfeedScreen extends StatelessWidget {
       'hashtag': '#MobileProgramming',
       'date': 'November 24',
       'avatarPath': 'assets/images/juan.png',
+      'imagePath': 'assets/images/post_laptop.jpg',
       'likes': 58,
       'comments': 3,
       'shares': 1,
@@ -80,6 +81,7 @@ class NewsfeedScreen extends StatelessWidget {
     {
       'userName': 'Angela Cruz',
       'avatarPath': 'assets/images/angela.jpg',
+      'imagePath': 'assets/images/post_food.jpg',
       'postContent': 'Lutong bahay ngayong gabi.',
       'date': 'November 15',
       'likes': 420,
@@ -99,6 +101,7 @@ class NewsfeedScreen extends StatelessWidget {
     {
       'userName': 'Nicole Garcia',
       'avatarPath': 'assets/images/nicole.jpg',
+      'imagePath': 'assets/images/post_beach.jpg',
       'postContent': 'Beach day!',
       'date': 'November 1',
       'likes': 12,

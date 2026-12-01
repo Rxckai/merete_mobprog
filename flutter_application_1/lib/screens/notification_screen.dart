@@ -4,13 +4,13 @@ import 'package:flutter_application_1/widgets/notification.dart';
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
-  // 20 notifications made from a list of names.
-  static const List<String> _names = [
-    'Juan Dela Cruz',
-    'Maria Santos',
-    'Carlo Mendoza',
-    'Paolo Reyes',
-    'Bea Villanueva',
+  // 20 notifications made from a list of people (name + profile picture).
+  static const List<Map<String, String>> _people = [
+    {'name': 'Juan Dela Cruz', 'avatar': 'assets/images/juan.png'},
+    {'name': 'Maria Santos', 'avatar': 'assets/images/maria.jpg'},
+    {'name': 'Carlo Mendoza', 'avatar': 'assets/images/carlo.jpg'},
+    {'name': 'Paolo Reyes', 'avatar': 'assets/images/paolo.jpg'},
+    {'name': 'Bea Villanueva', 'avatar': 'assets/images/bea.jpg'},
   ];
 
   @override
@@ -19,8 +19,10 @@ class NotificationScreen extends StatelessWidget {
     return ListView.builder(
       itemCount: 20,
       itemBuilder: (context, index) {
+        final person = _people[index % _people.length];
         return NotificationWidget(
-          userName: _names[index % _names.length],
+          userName: person['name']!,
+          avatarPath: person['avatar'],
           postTitle: 'Post ${index + 1}',
           description: 'Notification number ${index + 1}',
         );
