@@ -18,9 +18,20 @@ class MyApp extends StatelessWidget {
       builder: (context, child) => MaterialApp(
         debugShowCheckedModeBanner: false,
         title: appName,
+        // Black theme with red accents.
         theme: ThemeData(
+          brightness: Brightness.dark,
           fontFamily: 'Frutiger',
-          colorScheme: ColorScheme.fromSeed(seedColor: fbPrimary),
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: fbPrimary,
+            brightness: Brightness.dark,
+            primary: fbPrimary,
+            secondary: fbSecondary,
+            surface: fbDarkPrimary,
+          ),
+          scaffoldBackgroundColor: fbDarkPrimary,
+          cardTheme: const CardThemeData(color: fbLightPrimary),
+          dividerColor: Colors.white12,
         ),
         home: const HomeScreen(),
       ),

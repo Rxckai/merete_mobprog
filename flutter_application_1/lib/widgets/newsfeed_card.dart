@@ -131,7 +131,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                       CustomText(
                         text: widget.userName,
                         fontSize: ScreenUtil().setSp(15),
-                        color: Colors.black,
+                        color: fbTextColorWhite,
                         fontWeight: FontWeight.bold,
                       ),
                       Row(
@@ -162,7 +162,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             child: CustomText(
               text: widget.postContent,
               fontSize: ScreenUtil().setSp(13),
-              color: Colors.black,
+              color: fbTextColorWhite,
             ),
           ),
           if (widget.hashtag != null)
@@ -187,7 +187,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
           else if (widget.hasPlaceholder)
             SizedBox(
               height: ScreenUtil().setHeight(250),
-              child: const Placeholder(),
+              child: const Placeholder(color: fbPrimary),
             ),
 
           // ---------- Likes / comments / shares count ----------
@@ -214,14 +214,14 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 CustomText(
                   text: _formatCount(_likes),
                   fontSize: ScreenUtil().setSp(12),
-                  color: Colors.grey[700],
+                  color: Colors.grey[400],
                 ),
                 const Spacer(),
                 CustomText(
                   text:
                       '${_formatCount(_comments)} Comments   ${_formatCount(_shares)} Shares',
                   fontSize: ScreenUtil().setSp(12),
-                  color: Colors.grey[700],
+                  color: Colors.grey[400],
                 ),
               ],
             ),
@@ -236,7 +236,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 PostActionButton(
                   icon: _isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
                   label: 'Like',
-                  color: _isLiked ? fbPrimary : Colors.black54,
+                  color: _isLiked ? fbPrimary : Colors.white70,
                   onTap: _toggleLike,
                 ),
                 PostActionButton(
@@ -268,10 +268,10 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 CustomText(
                   text: 'Most relevant',
                   fontSize: ScreenUtil().setSp(12),
-                  color: Colors.black87,
+                  color: Colors.white70,
                   fontWeight: FontWeight.w600,
                 ),
-                const Icon(Icons.arrow_drop_down, color: Colors.black87),
+                const Icon(Icons.arrow_drop_down, color: Colors.white70),
               ],
             ),
           ),
@@ -290,7 +290,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                   child: Container(
                     padding: EdgeInsets.only(left: ScreenUtil().setWidth(12)),
                     decoration: BoxDecoration(
-                      color: Colors.grey[200],
+                      color: const Color(0xFF2C2C2E),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -301,7 +301,10 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                             focusNode: _commentFocus,
                             onSubmitted: _submitComment,
                             textInputAction: TextInputAction.send,
-                            style: TextStyle(fontSize: ScreenUtil().setSp(12)),
+                            style: TextStyle(
+                              fontSize: ScreenUtil().setSp(12),
+                              color: fbTextColorWhite,
+                            ),
                             decoration: InputDecoration(
                               hintText: 'Write a comment...',
                               hintStyle: TextStyle(
@@ -332,7 +335,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
-              color: Colors.grey[700],
+              color: Colors.grey[400],
             ),
           ),
         ],

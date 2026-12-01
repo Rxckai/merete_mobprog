@@ -35,7 +35,7 @@ class PostImage extends StatelessWidget {
           errorBuilder: (context, error, stackTrace) => Container(
             width: double.infinity,
             height: ScreenUtil().setHeight(200),
-            color: Colors.grey[300],
+            color: Colors.grey[800],
             child: const Icon(Icons.broken_image, color: Colors.grey, size: 48),
           ),
         ),

@@ -29,12 +29,14 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        shadowColor: fbTextColorWhite,
+        backgroundColor: fbDarkPrimary,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: fbPrimary,
         elevation: 2,
         title: CustomText(
           text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: _selectedIndex == 0 ? fbPrimary : Colors.black,
+          color: _selectedIndex == 0 ? fbPrimary : fbTextColorWhite,
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),
@@ -65,7 +67,9 @@ class _HomeScreenState extends State<HomeScreen> {
           // Enhancement 3: one more BottomNavigationBarItem.
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
+        backgroundColor: fbDarkPrimary,
         selectedItemColor: fbPrimary,
+        unselectedItemColor: Colors.grey,
         currentIndex: _selectedIndex,
       ),
     );

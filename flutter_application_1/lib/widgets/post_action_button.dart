@@ -17,7 +17,7 @@ class PostActionButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
-    this.color = Colors.black54,
+    this.color = Colors.white70,
   });
 
   @override
