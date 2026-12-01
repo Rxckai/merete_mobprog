@@ -6,16 +6,26 @@ class NotificationScreen extends StatelessWidget {
 
   // 20 notifications made from a list of people (name + profile picture).
   static const List<Map<String, String>> _people = [
-    {'name': 'Tony Stark', 'avatar': 'assets/images/av_ironman.jpg'},
-    {'name': 'Steve Rogers', 'avatar': 'assets/images/av_steve.jpg'},
-    {'name': 'Thor Odinson', 'avatar': 'assets/images/av_thor.jpg'},
-    {'name': 'Natasha Romanoff', 'avatar': 'assets/images/av_natasha.jpg'},
-    {'name': 'Bruce Banner', 'avatar': 'assets/images/av_bruce.jpg'},
-    {'name': 'Clint Barton', 'avatar': 'assets/images/av_clint.jpg'},
-    {'name': 'Peter Parker', 'avatar': 'assets/images/av_peter.jpg'},
-    {'name': 'Stephen Strange', 'avatar': 'assets/images/av_strange.jpg'},
-    {'name': 'Wanda Maximoff', 'avatar': 'assets/images/av_wanda.jpg'},
-    {'name': 'Sam Wilson', 'avatar': 'assets/images/av_sam.jpg'},
+    {'name': 'Black Panther', 'avatar': 'assets/images/av_panther.jpg'},
+    {'name': 'Namor', 'avatar': 'assets/images/av_namor.jpg'},
+    {'name': 'M\'Baku', 'avatar': 'assets/images/av_mbaku.jpg'},
+    {'name': 'Red Guardian', 'avatar': 'assets/images/av_redguardian.jpg'},
+    {'name': 'Ghost', 'avatar': 'assets/images/av_ghost.jpg'},
+    {'name': 'John Walker', 'avatar': 'assets/images/av_johnwalker.jpg'},
+    {'name': 'Bob', 'avatar': 'assets/images/av_bob.jpg'},
+    {'name': 'The Falcon', 'avatar': 'assets/images/av_falcon.jpg'},
+    {'name': 'Beast', 'avatar': 'assets/images/av_beast.jpg'},
+    {'name': 'Invisible Woman', 'avatar': 'assets/images/av_invisible.jpg'},
+    {'name': 'The Thing', 'avatar': 'assets/images/av_thing.jpg'},
+    {'name': 'Human Torch', 'avatar': 'assets/images/av_torch.jpg'},
+    {'name': 'Magneto', 'avatar': 'assets/images/av_magneto.jpg'},
+    {'name': 'Cyclops', 'avatar': 'assets/images/av_cyclops.jpg'},
+    {'name': 'Mystique', 'avatar': 'assets/images/av_mystique.jpg'},
+    {'name': 'Nightcrawler', 'avatar': 'assets/images/av_nightcrawler.jpg'},
+    {'name': 'Gambit', 'avatar': 'assets/images/av_gambit.jpg'},
+    {'name': 'Doctor Doom', 'avatar': 'assets/images/av_doom.jpg'},
+    {'name': 'Thor', 'avatar': 'assets/images/av_thor.jpg'},
+    {'name': 'Loki', 'avatar': 'assets/images/av_loki.jpg'},
   ];
 
   @override
