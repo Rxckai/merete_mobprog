@@ -6,11 +6,16 @@ class NotificationScreen extends StatelessWidget {
 
   // 20 notifications made from a list of people (name + profile picture).
   static const List<Map<String, String>> _people = [
-    {'name': 'Juan Dela Cruz', 'avatar': 'assets/images/juan.png'},
-    {'name': 'Maria Santos', 'avatar': 'assets/images/maria.jpg'},
-    {'name': 'Carlo Mendoza', 'avatar': 'assets/images/carlo.jpg'},
-    {'name': 'Paolo Reyes', 'avatar': 'assets/images/paolo.jpg'},
-    {'name': 'Bea Villanueva', 'avatar': 'assets/images/bea.jpg'},
+    {'name': 'Tony Stark', 'avatar': 'assets/images/av_ironman.jpg'},
+    {'name': 'Steve Rogers', 'avatar': 'assets/images/av_steve.jpg'},
+    {'name': 'Thor Odinson', 'avatar': 'assets/images/av_thor.jpg'},
+    {'name': 'Natasha Romanoff', 'avatar': 'assets/images/av_natasha.jpg'},
+    {'name': 'Bruce Banner', 'avatar': 'assets/images/av_bruce.jpg'},
+    {'name': 'Clint Barton', 'avatar': 'assets/images/av_clint.jpg'},
+    {'name': 'Peter Parker', 'avatar': 'assets/images/av_peter.jpg'},
+    {'name': 'Stephen Strange', 'avatar': 'assets/images/av_strange.jpg'},
+    {'name': 'Wanda Maximoff', 'avatar': 'assets/images/av_wanda.jpg'},
+    {'name': 'Sam Wilson', 'avatar': 'assets/images/av_sam.jpg'},
   ];
 
   @override
