@@ -39,7 +39,7 @@ class NewsfeedScreen extends StatelessWidget {
       'shares': 4,
     },
     {
-      'userName': 'Jose Rizal',
+      'userName': 'Carlo Mendoza',
       'postContent': 'Kamusta',
       'date': 'October 11',
       'likes': 100,
@@ -47,7 +47,7 @@ class NewsfeedScreen extends StatelessWidget {
       'shares': 0,
     },
     {
-      'userName': 'Andres Bonifacio',
+      'userName': 'Paolo Reyes',
       'postContent': 'Morning run done.',
       'date': 'November 30',
       'hasPlaceholder': true,
@@ -56,7 +56,7 @@ class NewsfeedScreen extends StatelessWidget {
       'shares': 1,
     },
     {
-      'userName': 'Gabriela Silang',
+      'userName': 'Bea Villanueva',
       'postContent': 'Who is going to the seminar tomorrow?',
       'date': 'November 28',
       'likes': 34,
@@ -64,7 +64,7 @@ class NewsfeedScreen extends StatelessWidget {
       'shares': 0,
     },
     {
-      'userName': 'Apolinario Mabini',
+      'userName': 'Miguel Torres',
       'postContent': 'New wallpaper for my laptop.',
       'date': 'November 20',
       'hasPlaceholder': true,
@@ -73,7 +73,7 @@ class NewsfeedScreen extends StatelessWidget {
       'shares': 22,
     },
     {
-      'userName': 'Melchora Aquino',
+      'userName': 'Angela Cruz',
       'postContent': 'Lutong bahay ngayong gabi.',
       'date': 'November 15',
       'likes': 420,
@@ -81,7 +81,7 @@ class NewsfeedScreen extends StatelessWidget {
       'shares': 3,
     },
     {
-      'userName': 'Emilio Aguinaldo',
+      'userName': 'Joshua Ramos',
       'postContent': 'Throwback to our class trip.',
       'date': 'November 9',
       'hasPlaceholder': true,
@@ -90,7 +90,7 @@ class NewsfeedScreen extends StatelessWidget {
       'shares': 10,
     },
     {
-      'userName': 'Lapu Lapu',
+      'userName': 'Nicole Garcia',
       'postContent': 'Beach day!',
       'date': 'November 1',
       'likes': 12,

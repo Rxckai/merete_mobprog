@@ -8,9 +8,9 @@ class NotificationScreen extends StatelessWidget {
   static const List<String> _names = [
     'Juan Dela Cruz',
     'Maria Santos',
-    'Jose Rizal',
-    'Andres Bonifacio',
-    'Gabriela Silang',
+    'Carlo Mendoza',
+    'Paolo Reyes',
+    'Bea Villanueva',
   ];
 
   @override
