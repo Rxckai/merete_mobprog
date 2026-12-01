@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 // Enhancement 4: the app's own name.
-const String appName = 'kaibook';
+const String appName = 'avengersbook';
 
 // Enhancement 5: new color palette (purple).
 const Color fbPrimary = Color(0xFF7B2CBF);

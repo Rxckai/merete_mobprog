@@ -89,7 +89,7 @@ return ListView.builder(
   ```
 - **Enhancement 2 (dynamic AppBar title):** I made a list of titles, `[appName, 'Notifications', 'Profile']`. The AppBar shows `_titles[_selectedIndex]`, so the title changes when I switch tabs.
 - **Enhancement 3 (more BottomNavigationBarItem):** I added a third item, **Profile**, and a third page in the `PageView`.
-- **Enhancement 4 (app name):** I renamed the app to **kaibook**. The name is stored once as `appName` in `constants.dart` and used for the AppBar and the `MaterialApp` title.
+- **Enhancement 4 (app name):** I renamed the app to **avengersbook**. The name is stored once as `appName` in `constants.dart` and used for the AppBar and the `MaterialApp` title.
 - **Enhancement 5 (color palette):** I changed the colors in `constants.dart` to a purple palette (`0xFF7B2CBF`, `0xFF5A189A`, `0xFF3C096C`, `0xFFC77DFF`, `0xFFF8F0FF`). I also set the app theme with `ColorScheme.fromSeed(seedColor: fbPrimary)` so the rest of the app follows the same color.
 
 ### Challenges and how I addressed them
