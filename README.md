@@ -76,7 +76,7 @@ return ListView.builder(
 
 `ListView.builder` only builds the cards that are on the screen, so it stays fast even with more posts. To add a post, I only add one more item to the list.
 
-**Notifications.** I made one reusable widget, `NotificationWidget` (`lib/widgets/notification.dart`). It shows a person icon, the name in bold, "Posted: ...", an italic description, and a "more" icon, with a divider under it. `NotificationScreen` (`lib/screens/notification_screen.dart`) uses `ListView.builder` with `itemCount: 20`, so the 20 notifications come from one widget instead of 20 copies of the same code.
+**Notifications.** I made one reusable widget, `NotificationWidget` (`lib/widgets/notification.dart`). It shows the person's profile picture, the name in bold, "Posted: ...", an italic description, and a "more" icon, with a divider under it. `NotificationScreen` (`lib/screens/notification_screen.dart`) uses `ListView.builder` with `itemCount: 20`, so the 20 notifications come from one widget instead of 20 copies of the same code.
 
 ### How I accomplished the enhancements
 
