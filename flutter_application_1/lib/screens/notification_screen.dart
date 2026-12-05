@@ -48,6 +48,9 @@ class NotificationScreen extends StatelessWidget {
           avatarPath: person['avatar'],
           postTitle: 'Post ${index + 1}',
           description: 'Notification number ${index + 1}',
+          // Lab 4A: details shown on the DetailScreen.
+          date: 'December ${20 - index}',
+          numOfLikes: (index + 1) * 25,
         );
       },
     );
