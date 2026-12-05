@@ -148,3 +148,33 @@ In Lab 1 and Lab 2 I split the newsfeed post into small widgets: `NewsfeedCard`,
 | Before | After (Posts) | After (About) | After (Photos) |
 |---|---|---|---|
 | ![Before](images/lab3_before.png) | ![After posts](images/lab3_after_posts.png) | ![After about](images/lab3_after_about.png) | ![After photos](images/lab3_after_photos.png) |
+
+## Lab Activity 4A: discussion
+
+### Laboratory Discussion: How I added the Detail Screen and reused my widgets
+
+For this activity I added a **detail screen** for one post. It opens when a post or a notification is tapped, and it shows the post's image, the profile picture, the name, the date, the post text, and the Like / Comment / Share buttons.
+
+- **New screen.** `DetailScreen` is in `lib/screens/detail_screen.dart`. It gets the post's details through its constructor: `userName`, `postContent`, `date`, `numOfLikes`, `imageUrl` and `profileImageUrl`.
+- **Code reusability.** I did not write new image or avatar code for the screen. It reuses the widgets I already have: `AppImage` for the post image (asset or network), `UserAvatar` for the profile picture, and `CustomText` for all the text. The same `DetailScreen` is opened from three places: the newsfeed, my profile wall, and the notifications.
+- **Navigation.** Both the post and the notification open the screen with `Navigator.push` and a `MaterialPageRoute`, and pass their own values to it. The back arrow in the `AppBar` returns to the list.
+
+### How I accomplished the enhancements
+
+- **Enhancement 1 (clickable PostCard).** My post card is `NewsfeedCard`. I wrapped its content in an `InkWell`, so tapping the post opens its `DetailScreen`, the same way the notification does. The card passes its current number of likes, so if I already liked the post, the detail screen shows the updated number. The Like, Comment and Share buttons and the comment box inside the card still work on their own, because they handle their own taps first.
+- **Enhancement 2 (notification icon as image).** The notification row now shows the person's profile picture with `UserAvatar`. I added a `usePersonIcon` option to `UserAvatar`: when the picture is empty (for example **Ghost**) or fails to load, a person icon is shown instead of the initials. The notification row is also clickable now and shows a date under the description.
+- **Enhancement 3 (likes increase on the DetailScreen).** `DetailScreen` is a `StatefulWidget`. The number of likes is copied into a state variable in `initState()`, and the Like button calls `setState()` to add one like every time it is tapped. After the first tap, the thumbs-up icon becomes filled.
+
+### Challenges and how I addressed them
+
+1. **My images are assets, but the snippet only uses network images.** The snippet uses `Image.network` and `NetworkImage`, which would not show my images from `assets/images/`. I used my `AppImage` and `UserAvatar` widgets instead, so the detail screen works with asset paths, network URLs, and empty values.
+2. **The snippet's `StatelessWidget` can't change the likes.** A `StatelessWidget` can't update the screen, so I made `DetailScreen` a `StatefulWidget` and kept the likes in `_numOfLikes`.
+3. **The date showed the text 'userName'.** In the snippet, the date line has `text: 'userName'` in quotes, so it would print the word "userName". I changed it to show the real `date`.
+4. **Dark theme.** The snippet uses a white background and `fbDarkPrimary` for the buttons. In my app `fbDarkPrimary` is black, so the buttons would be invisible. I used the black background with `fbPrimary` (red) for Like and white for Comment and Share.
+5. **File names.** The lab's folder pattern has `post_card.dart` and `custom_info.dart` for the post and notification. In my project they are `newsfeed_card.dart` and `notification.dart` (my `custom_info.dart` is used for the About tab since Lab 3), so I added the changes there.
+
+### Screenshots (Before and After Enhancement)
+
+| Before | After (Post tapped) | After (Notifications) | After (Likes increased) |
+|---|---|---|---|
+| ![Before](images/lab4a_before.png) | ![After post](images/lab4a_after_detail.png) | ![After notifications](images/lab4a_after_notifications.png) | ![After likes](images/lab4a_after_likes.png) |
