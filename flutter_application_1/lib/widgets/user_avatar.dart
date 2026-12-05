@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_application_1/widgets/app_image.dart';
 
-/// Enhancement 2: circular profile picture for a user.
+/// Circular profile picture for a user.
 ///
-/// If [imagePath] is given, the image is cropped into a circle.
-/// Otherwise the user's initials are shown on a colored background.
+/// [imagePath] can be an asset path or a network URL (Lab 3, Enhancement 1).
+/// If it is null, empty, or fails to load, the user's initials are shown
+/// on a colored circle instead.
 class UserAvatar extends StatelessWidget {
   final String name;
   final String? imagePath;
@@ -42,17 +44,16 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (imagePath == null) return _initialsCircle();
+    // Fallback when the value is empty.
+    if (AppImage.isEmpty(imagePath)) return _initialsCircle();
 
-    // Profile picture cropped into a circle.
-    // If the photo file is missing, show the initials instead.
+    // Asset or network picture, cropped into a circle.
     return ClipOval(
-      child: Image.asset(
-        imagePath!,
+      child: AppImage(
+        source: imagePath,
         width: radius * 2,
         height: radius * 2,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => _initialsCircle(),
+        fallback: _initialsCircle(),
       ),
     );
   }

@@ -17,7 +17,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
   // Enhancement 2: the AppBar title changes with the selected tab.
-  final List<String> _titles = const [appName, 'Notifications', 'Profile'];
+  // Lab 3, Enhancement 1: the Profile tab shows my name.
+  final List<String> _titles = const [appName, 'Notifications', profileName];
   final PageController _pageController = PageController();
 
   @override
