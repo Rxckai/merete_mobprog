@@ -4,7 +4,11 @@ import 'package:flutter_application_1/widgets/newsfeed_card.dart';
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
 
-  // Enhancement 1: 10 posts. Each post has its own number of likes,
+  // Lab 3, Enhancement 1: 'avatarPath' and 'imagePath' can be an asset path
+  // OR a network URL. An empty value ('') falls back to the user's initials
+  // (avatar) or to a text-only post (image).
+  //
+  // Lab 2, Enhancement 1: 10 posts. Each post has its own number of likes,
   // comments and shares, its own date, and either an image or a placeholder.
   static const List<Map<String, dynamic>> _posts = [
     {
@@ -23,6 +27,7 @@ class NewsfeedScreen extends StatelessWidget {
       'avatarPath': 'assets/images/av_thor.jpg',
       'postContent': 'Another storm over New Asgard.',
       'date': 'December 1',
+      'imagePath': 'https://picsum.photos/seed/new_asgard/800/500', // network
       'likes': 120000,
       'comments': 860,
       'shares': 210,
@@ -40,7 +45,7 @@ class NewsfeedScreen extends StatelessWidget {
     },
     {
       'userName': 'Mr. Fantastic',
-      'avatarPath': 'assets/images/av_fantastic.jpg',
+      'avatarPath': '', // empty -> initials fallback
       'postContent': 'Lab day. Testing a new formula.',
       'date': 'November 28',
       'likes': 75000,
@@ -79,13 +84,15 @@ class NewsfeedScreen extends StatelessWidget {
       'avatarPath': 'assets/images/av_bucky.jpg',
       'postContent': 'Back in New York.',
       'date': 'November 15',
+      'imagePath': 'https://picsum.photos/seed/new_york/800/500', // network
       'likes': 52000,
       'comments': 400,
       'shares': 88,
     },
     {
       'userName': 'Shang-Chi',
-      'avatarPath': 'assets/images/av_shangchi.jpg',
+      'avatarPath':
+          'https://api.dicebear.com/9.x/avataaars/png?seed=ShangChi', // network
       'postContent': 'Training day.',
       'date': 'November 10',
       'likes': 23000,

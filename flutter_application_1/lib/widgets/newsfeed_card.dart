@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_application_1/constants.dart';
+import 'package:flutter_application_1/widgets/app_image.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 import 'package:flutter_application_1/widgets/post_action_button.dart';
 import 'package:flutter_application_1/widgets/post_image.dart';
@@ -11,8 +12,8 @@ class NewsfeedCard extends StatefulWidget {
   final String postContent;
   final String? hashtag;
   final String date;
-  final String? avatarPath; // profile picture (Enhancement 2)
-  final String? imagePath; // post image (Enhancement 1)
+  final String? avatarPath; // profile picture: asset or network URL
+  final String? imagePath; // post image: asset or network URL
   final bool hasPlaceholder; // Lab 2A: show a placeholder instead of an image
   final int numOfLikes;
   final int numOfComments;
@@ -182,7 +183,8 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
           SizedBox(height: ScreenUtil().setHeight(8)),
 
           // ---------- Enhancement 1: image widget ----------
-          if (widget.imagePath != null)
+          // Lab 3: works with asset or network images; empty value = no image.
+          if (!AppImage.isEmpty(widget.imagePath))
             PostImage(imagePath: widget.imagePath!)
           else if (widget.hasPlaceholder)
             SizedBox(
@@ -284,7 +286,11 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             ),
             child: Row(
               children: [
-                UserAvatar(name: 'Mhark Denver Merete', radius: ScreenUtil().setSp(15)),
+                UserAvatar(
+                  name: profileName,
+                  imagePath: profilePicture,
+                  radius: ScreenUtil().setSp(15),
+                ),
                 SizedBox(width: ScreenUtil().setWidth(8)),
                 Expanded(
                   child: Container(

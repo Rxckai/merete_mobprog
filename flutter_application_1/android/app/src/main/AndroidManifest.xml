@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lab 3: needed to load network images in release builds. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="avengersbook"
         android:name="${applicationName}"

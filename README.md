@@ -107,3 +107,44 @@ return ListView.builder(
 | Before | After (Newsfeed) | After (Notifications) |
 |---|---|---|
 | ![Before](images/lab2_before.png) | ![After newsfeed](images/lab2_after_newsfeed.png) | ![After notifications](images/lab2_after_notifications.png) |
+
+## Lab Activity 3: discussion
+
+### Laboratory Discussion: How I integrated the widgets into another screen
+
+In Lab 1 and Lab 2 I split the newsfeed post into small widgets: `NewsfeedCard`, `UserAvatar`, `PostImage`, `PostActionButton` and `CustomText`. In this lab I reused them on a new screen, the **Profile** tab (`lib/screens/profile_screen.dart`), instead of writing the same UI again.
+
+- **Wall posts (Enhancement 3).** The Posts tab uses the same `NewsfeedCard` as the newsfeed. I only pass different values: my name, my profile picture, my own text and images. Like, comment and share already work, because that logic is inside the card.
+- **Profile picture.** The big picture on top of the cover photo is the same `UserAvatar` used in the posts and notifications, just with a bigger `radius`.
+- **New reusable widgets.** I added `CustomButton` (from the snippet) for **Follow** and **Message**, and `CustomInfo` for each row in the About tab (icon, heading, info, description).
+- **Shared values.** My name, profile picture, cover photo and follower numbers are stored once in `constants.dart` (`profileName`, `profilePicture`, `coverPhoto`, `numOfFollowers`, `numOfFollowing`). The AppBar, the Profile tab and the "Write a comment..." avatar all read from there, so I only change them in one place.
+
+### How I accomplished the enhancements
+
+- **Enhancement 1 (my name + asset and network images).** The AppBar title on the Profile tab and the name under the picture show **Mhark Denver Merete**. I made a new widget, `AppImage` (`lib/widgets/app_image.dart`). It checks the value:
+  - starts with `http://` or `https://` → `Image.network` (with a loading spinner)
+  - anything else → `Image.asset`
+  - `null` or empty `''` → a fallback widget
+  - fails to load (wrong path, no internet) → the same fallback
+
+  `UserAvatar` and `PostImage` now use it, so `newsfeed_screen` and `notification_screen` accept both kinds of images. When an avatar is empty, the person's initials are shown. When a post image is empty, the post is shown as text only. Examples in the data: Thor and Bucky's posts use network images, Shang-Chi, Bob and Gambit use network avatars, and Mr. Fantastic and Ghost have an empty avatar.
+- **Enhancement 2 (followers and following).** The numbers come from `numOfFollowers` (1250) and `numOfFollowing` (348) and are shortened like Facebook (1250 → 1.3K). Tapping **Follow** changes it to **Following** and adds one follower.
+- **Enhancement 3 (wall posts).** Three `NewsfeedCard` posts: one with a network image, one with an asset image, and one with an empty image (text only).
+- **Enhancement 4 (About tab).** `CustomInfo` rows about me: work, project, education, website, GitHub and hobbies.
+- **Enhancement 5 (Photos tab).** A `GridView.count` with 3 columns. It mixes asset and network photos, and one empty value that shows the fallback tile.
+
+### Challenges and how I addressed them
+
+1. **The snippet's button type check did nothing.** `widget.buttonType == widget.buttonType.toLowerCase();` only compares the two values and throws the result away. I saved the lowercase value in a variable (`final type = widget.buttonType.toLowerCase();`) and used it in the `if`. I also gave the elevated button the same padding as the outlined one, because the snippet's padding was swapped (30 tall, 10 wide).
+2. **`PostCard` did not exist.** The snippet uses `PostCard`, but my project already has `NewsfeedCard`, so I used that (that's also what Enhancement 3 asks for).
+3. **Too much empty space under the tabs.** The snippet puts `TabBarView` inside `SizedBox(height: 2000)`, so short tabs like About had a big blank area. Swiping the `TabBarView` also fought with the `PageView` in `HomeScreen`, which is also swiped left and right. I used a `TabController` and only build the selected tab (`[_posts(), _about(), _photos()][_tabIndex]`) inside an `AnimatedSwitcher`. Now the page is exactly as tall as its content, and swiping still changes the bottom tabs.
+4. **GridView inside a scroll view.** A `GridView` inside a `SingleChildScrollView` has no height limit and throws an error. I added `shrinkWrap: true` and `NeverScrollableScrollPhysics()` so the grid takes only the space it needs and the page does the scrolling.
+5. **Same image twice → Hero crash.** `PostImage` used the image path as its `Hero` tag. Now the same picture (`doomsday.jpg`) is in the newsfeed and on my wall, and both pages are kept alive, so two Heroes had the same tag. I changed `PostImage` to a `StatefulWidget` that creates its own unique tag (`Object()`).
+6. **Network images in a release build.** Android only adds the `INTERNET` permission to debug builds. I added it to `android/app/src/main/AndroidManifest.xml` so network images also load in the release APK.
+7. **Dark theme.** The snippet uses a white background and black text, but my app is black and red. I changed the colors to `fbDarkPrimary`, `fbTextColorWhite` and `fbPrimary` so the profile matches the rest of the app.
+
+### Screenshots (Before and After Enhancement)
+
+| Before | After (Posts) | After (About) | After (Photos) |
+|---|---|---|---|
+| ![Before](images/lab3_before.png) | ![After posts](images/lab3_after_posts.png) | ![After about](images/lab3_after_about.png) | ![After photos](images/lab3_after_photos.png) |
