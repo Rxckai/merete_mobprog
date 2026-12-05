@@ -1,6 +1,6 @@
-# Fcebook_Clone
+# Mhark Denver H. Merete
 
-A Facebook newsfeed clone built with Flutter.
+**Section:** INF248MWA
 
 ## Lab Activity 1: discussion
 
